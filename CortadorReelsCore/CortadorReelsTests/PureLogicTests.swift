@@ -238,6 +238,22 @@ final class PureLogicTests: XCTestCase {
         XCTAssertEqual(cutout.shape, .circular)
     }
 
+    func testFormatoWebcamPodeVoltarDeQuadradoParaRedondo() {
+        let (defaults, suiteName) = TestDefaults.make()
+        defer { TestDefaults.destroy(defaults, suiteName: suiteName) }
+        let preferences = Preferences(defaults: defaults)
+
+        var cutout = WebcamCutout.default
+        cutout.shape = .square
+        preferences.defaultWebcamCutout = cutout
+
+        cutout = preferences.defaultWebcamCutout
+        cutout.shape = .circular
+        preferences.defaultWebcamCutout = cutout
+
+        XCTAssertEqual(Preferences(defaults: defaults).defaultWebcamCutout.shape, .circular)
+    }
+
     func testArredondamentoParaPar() {
         XCTAssertEqual(Reframer.roundToEven(607.5), 608)
         XCTAssertEqual(Reframer.roundToEven(886.15), 886)

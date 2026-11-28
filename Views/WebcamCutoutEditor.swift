@@ -22,33 +22,21 @@ struct WebcamCutoutEditor: View {
                         .fixedSize(horizontal: false, vertical: true)
                 }
 
-                HStack(spacing: 8) {
+                HStack(spacing: 12) {
                     Text("Formato do recorte")
                         .font(.system(size: 12, weight: .medium))
                         .foregroundStyle(ReelsTheme.ink)
                     Spacer()
-                    ForEach(WebcamCutoutShape.allCases) { shape in
-                        Button {
-                            setShape(shape)
-                        } label: {
+                    Picker("Formato do recorte", selection: shapeSelection) {
+                        ForEach(WebcamCutoutShape.allCases) { shape in
                             Label(shape.title, systemImage: shape.symbolName)
-                                .font(.system(size: 12, weight: .semibold))
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 8)
-                                .foregroundStyle(viewModel.webcamCutout.shape == shape
-                                                 ? ReelsTheme.accent : ReelsTheme.muted)
-                                .background(viewModel.webcamCutout.shape == shape
-                                            ? ReelsTheme.accentWash : Color.white,
-                                            in: RoundedRectangle(cornerRadius: 10))
-                                .overlay {
-                                    RoundedRectangle(cornerRadius: 10)
-                                        .strokeBorder(viewModel.webcamCutout.shape == shape
-                                                      ? ReelsTheme.accent.opacity(0.5) : ReelsTheme.border)
-                                }
+                                .tag(shape)
                         }
-                        .buttonStyle(.plain)
-                        .disabled(viewModel.isExporting)
                     }
+                    .labelsHidden()
+                    .pickerStyle(.segmented)
+                    .frame(maxWidth: 240)
+                    .disabled(viewModel.isExporting)
                 }
 
                 if let previewFrame {
@@ -156,10 +144,15 @@ struct WebcamCutoutEditor: View {
         }
     }
 
-    private func setShape(_ shape: WebcamCutoutShape) {
-        var cutout = viewModel.webcamCutout
-        cutout.shape = shape
-        viewModel.webcamCutout = cutout
+    private var shapeSelection: Binding<WebcamCutoutShape> {
+        Binding(
+            get: { viewModel.webcamCutout.shape },
+            set: { shape in
+                var cutout = viewModel.webcamCutout
+                cutout.shape = shape
+                viewModel.webcamCutout = cutout
+            }
+        )
     }
 
     @MainActor
