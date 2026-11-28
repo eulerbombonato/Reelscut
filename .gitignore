@@ -1,0 +1,23 @@
+# Build do SwiftPM / Xcode
+.build/
+.swiftpm/
+DerivedData/
+xcuserdata/
+*.xcuserstate
+.DS_Store
+
+# O projeto Xcode é gerado pelo XcodeGen (project.yml); nunca versionar.
+*.xcodeproj/
+*.xcworkspace/
+
+# Fixtures são sempre gerados em diretório temporário pelos testes.
+# Nunca versionar vídeos (nem sintéticos, nem pessoais).
+*.mp4
+*.mov
+*.m4a
+*.avi
+
+# Saídas do scripts/build-app.sh e do Makefile (fatia 1.1)
+/build/
+/dist/
+*.dmg

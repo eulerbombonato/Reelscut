@@ -1,0 +1,62 @@
+# Spec do XcodeGen. Gere o projeto com:  xcodegen generate   (ou: make build)
+# O CortadorReels.xcodeproj gerado NÃO é versionado (.gitignore).
+name: CortadorReels
+
+options:
+  deploymentTarget:
+    macOS: "14.0"
+  createIntermediateGroups: true
+
+packages:
+  # Pacote local numa SUBPASTA (fatia 1.1). Antes ficava na raiz (path: .),
+  # misturando Package.swift e .xcodeproj na mesma pasta; ver README,
+  # "Decisões de implementação".
+  CortadorReelsCore:
+    path: CortadorReelsCore
+
+targets:
+  CortadorReels:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: App
+        excludes:
+          - "Info.plist"
+          - "CortadorReels.entitlements"
+      - path: Views
+    dependencies:
+      - package: CortadorReelsCore
+        product: CortadorReelsCore
+      - package: CortadorReelsCore
+        product: CortadorReelsViewModels
+    settings:
+      base:
+        PRODUCT_NAME: "Reels Cut"
+        # Identificador genérico local; não é um identificador pessoal.
+        PRODUCT_BUNDLE_IDENTIFIER: local.cortadorreels.app
+        INFOPLIST_FILE: App/Info.plist
+        # Arquivo versionado com exatamente 3 chaves. Não usar
+        # "entitlements.properties" aqui: o XcodeGen regravaria o arquivo.
+        CODE_SIGN_ENTITLEMENTS: App/CortadorReels.entitlements
+        # Assinatura local ad hoc ("Sign to Run Locally"). Sem DEVELOPMENT_TEAM,
+        # sem certificados e sem qualquer credencial versionada.
+        CODE_SIGN_STYLE: Manual
+        CODE_SIGN_IDENTITY: "-"
+        ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "5.9"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        GENERATE_INFOPLIST_FILE: NO
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+
+schemes:
+  # Esquema compartilhado explícito, para que `xcodebuild -scheme CortadorReels`
+  # funcione num projeto recém-gerado (sem depender de esquemas automáticos).
+  CortadorReels:
+    build:
+      targets:
+        CortadorReels: all
+    run:
+      config: Debug
+    archive:
+      config: Release
