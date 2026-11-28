@@ -3,6 +3,12 @@
 Aplicativo para transformar vídeos em Reels verticais no macOS, com edição e
 processamento local.
 
+## Downloads
+
+Baixe a versão mais recente pela página de
+[Releases](https://github.com/eulerbombonato/Reelscut/releases/latest). O DMG é
+recomendado; o ZIP e os checksums também estão disponíveis lá.
+
 ## Funcionalidades
 
 - Escolha manual de vários cortes: reproduza ou avance o vídeo, marque o início
